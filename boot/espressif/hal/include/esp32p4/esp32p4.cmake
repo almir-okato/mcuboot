@@ -15,6 +15,12 @@ list(APPEND hal_srcs
     ${esp_hal_dir}/components/esp_hw_support/port/${MCUBOOT_TARGET}/pmu_param.c
 )
 
+if (DEFINED CONFIG_ESP_LP_CORE_BOOT)
+    list(APPEND hal_srcs
+        ${src_dir}/lp_cpu_start.c
+        )
+endif()
+
 if (DEFINED CONFIG_ESP_CONSOLE_UART_CUSTOM)
     list(APPEND hal_srcs
         ${src_dir}/${MCUBOOT_TARGET}/console_uart_custom.c
